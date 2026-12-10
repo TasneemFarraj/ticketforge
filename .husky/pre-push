@@ -1,0 +1,13 @@
+branch=$(git rev-parse --abbrev-ref HEAD)
+
+if [ "$branch" = "main" ]; then
+  echo "✖ Don't push to main. Create a branch: git switch -c feat/TF-12-short-name"
+  exit 1
+fi
+
+if ! echo "$branch" | grep -Eq '^(feat|fix|chore|docs|test|refactor|perf|ci)/TF-[0-9]+-[a-z0-9-]+$'; then
+  echo "✖ Branch '$branch' doesn't match type/TF-<number>-short-name (e.g. feat/TF-12-cursor-pagination)"
+  exit 1
+fi
+
+npm run check
